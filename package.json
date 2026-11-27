@@ -1,0 +1,20 @@
+{
+  "name": "paper-desk",
+  "version": "1.0.0",
+  "description": "Self-hosted paper trading desk: stocks, ETFs, crypto and options",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "sim": "DATA_MODE=sim node src/server.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^13.2.0",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.3.0",
+    "lightweight-charts": "^4.2.0",
+    "ws": "^8.23.0"
+  }
+}

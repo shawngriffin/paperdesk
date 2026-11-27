@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Desk</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23e8b84a'/><path d='M7 21l6-6 4 4 8-9' stroke='%230b0e13' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="auth" class="auth" hidden>
+  <form id="authForm" class="auth-card">
+    <div class="brand big"><span class="logo"></span>Paper Desk</div>
+    <p id="authMsg" class="muted">Sign in to your trading desk.</p>
+    <input id="authPw" type="password" placeholder="Password" autocomplete="current-password" required>
+    <input id="authPw2" type="password" placeholder="Confirm password" autocomplete="new-password" hidden>
+    <button class="btn primary" type="submit" id="authBtn">Sign in</button>
+    <div id="authErr" class="err"></div>
+  </form>
+</div>
+
+<div id="app" class="app" hidden>
+  <aside class="nav">
+    <div class="brand"><span class="logo"></span><span class="brand-text">Paper Desk</span></div>
+    <nav id="navLinks">
+      <div class="nav-sec">Trade</div>
+      <a href="#/dashboard" data-route="dashboard"><svg viewBox="0 0 24 24"><path d="M3 13h8V3H3zm10 8h8V11h-8zM3 21h8v-6H3zm10-18v6h8V3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Dashboard</span></a>
+      <a href="#/trade" data-route="trade"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Trade</span></a>
+      <a href="#/options" data-route="options"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16M12 3v18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Options chain</span></a>
+      <a href="#/builder" data-route="builder"><svg viewBox="0 0 24 24"><path d="M4 19c4 0 4-10 8-10s4 10 8 10M4 5h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Strategy builder</span></a>
+      <a href="#/orders" data-route="orders"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zM14 3v5h5M9 12h8M9 16h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Orders</span></a>
+      <div class="nav-sec">Review</div>
+      <a href="#/journal" data-route="journal"><svg viewBox="0 0 24 24"><path d="M5 3h12a2 2 0 012 2v16l-4-2-4 2-4-2-4 2V5a2 2 0 012-2zm3 5h8M8 12h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Journal</span></a>
+      <a href="#/analytics" data-route="analytics"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Analytics</span></a>
+      <div class="nav-sec">Practice</div>
+      <a href="#/replay" data-route="replay"><svg viewBox="0 0 24 24"><path d="M5 4l12 8-12 8zM19 4v16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Replay</span></a>
+      <a href="#/backtest" data-route="backtest"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 14l4-4 3 3 5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Backtest</span></a>
+      <a href="#/challenges" data-route="challenges"><svg viewBox="0 0 24 24"><path d="M4 21V4h11l-1 4h6l-2 6H6M4 14h2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Challenges</span></a>
+      <div class="nav-sec">Learn</div>
+      <a href="#/learn" data-route="learn"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19V5M8 7h7M8 11h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Lessons</span></a>
+      <a href="#/alerts" data-route="alerts"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 1112 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 004 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Alerts</span></a>
+      <a href="#/settings" data-route="settings"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 100-6 3 3 0 000 6zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Settings</span></a>
+    </nav>
+    <div class="nav-foot" id="navFoot"></div>
+  </aside>
+
+  <header class="top">
+    <select id="pfSelect" class="pf-select" aria-label="Portfolio"></select>
+    <div class="kpis" id="topKpis"></div>
+    <div class="pills">
+      <span id="sessionPill" class="pill"></span>
+      <span id="dataPill" class="pill"></span>
+    </div>
+  </header>
+
+  <main id="view" class="view"></main>
+</div>
+
+<div id="toasts" class="toasts"></div>
+<dialog id="modal" class="modal"><form method="dialog" id="modalForm"></form></dialog>
+
+<datalist id="setupList"></datalist>
+<script src="/vendor/lightweight-charts.js"></script>
+<script src="/indicators.js"></script>
+<script src="/learn.js"></script>
+<script src="/app.js"></script>
+<script src="/chart.js"></script>
+<script src="/builder.js"></script>
+<script src="/replay.js"></script>
+<script src="/backtest.js"></script>
+</body>
+</html>
